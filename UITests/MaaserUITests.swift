@@ -158,6 +158,7 @@ final class MaaserUITests: XCTestCase {
         XCTAssertTrue(app.buttons["save"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["save"].isEnabled, "אין שמירה בלי סכום")
         type("amount", "2000")
+        shot("6a-typing-amount")
         type("deduction", "500")
         see("להפרשה")
         shot("6-entry-keyboard")

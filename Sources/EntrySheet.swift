@@ -48,6 +48,9 @@ struct EntrySheet: View {
                         .keyboardType(.decimalPad)
                         .font(.system(.largeTitle, design: .rounded).bold())
                         .focused($focus, equals: .amount)
+                        // בעברית הספרות נעלמו מהשדה בזמן ההקלדה: השדה משמאל לימין, מיושר לימין
+                        .multilineTextAlignment(.trailing)
+                        .environment(\.layoutDirection, .leftToRight)
                         .accessibilityLabel("סכום בשקלים")
                         .accessibilityIdentifier("amount")
                     if !amountText.isEmpty && amount == nil {
@@ -72,6 +75,9 @@ struct EntrySheet: View {
                             TextField("0", text: $deductionText)
                                 .keyboardType(.decimalPad)
                                 .focused($focus, equals: .deduction)
+                                // בעברית הספרות נעלמו מהשדה בזמן ההקלדה: השדה משמאל לימין, מיושר לימין
+                                .multilineTextAlignment(.trailing)
+                                .environment(\.layoutDirection, .leftToRight)
                                 .font(.title3)
                                 .accessibilityLabel("ניכוי הוצאות בשקלים")
                                 .accessibilityIdentifier("deduction")
