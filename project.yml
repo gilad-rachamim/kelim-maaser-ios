@@ -1,0 +1,61 @@
+name: Maaser
+options:
+  bundleIdPrefix: com.hakelim
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: he
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    DEVELOPMENT_TEAM: DT6Z4LL9UM
+targets:
+  Maaser:
+    type: application
+    platform: iOS
+    sources: [Sources, Shared, Assets.xcassets]
+    dependencies: [{target: MaaserWidget}]
+    entitlements:
+      path: Maaser.entitlements
+      properties:
+        keychain-access-groups: [$(AppIdentifierPrefix)com.hakelim.maaser.shared]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: מעשר
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        CFBundleDevelopmentRegion: he
+        CFBundleLocalizations: [he]
+        # אפל דורשת את ארבעת הכיוונים, אחרת ההעלאה נדחית
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hakelim.maaser
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+  MaaserWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    entitlements:
+      path: Widget.entitlements
+      properties:
+        keychain-access-groups: [$(AppIdentifierPrefix)com.hakelim.maaser.shared]
+    info:
+      path: Widget-Info.plist
+      properties:
+        CFBundleDisplayName: מעשר
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: he
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hakelim.maaser.widget
+        TARGETED_DEVICE_FAMILY: "1"
