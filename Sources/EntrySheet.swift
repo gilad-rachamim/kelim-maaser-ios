@@ -65,10 +65,15 @@ struct EntrySheet: View {
                             Text("חומש 20%").tag(20)
                         }
                         .pickerStyle(.segmented)
-                        TextField("ניכוי הוצאות (לא חובה)", text: $deductionText)
-                            .keyboardType(.decimalPad)
-                            .focused($typing)
-                            .accessibilityIdentifier("deduction")
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("ניכוי הוצאות (לא חובה)").font(.subheadline).foregroundStyle(Palette.lilac)
+                            TextField("0", text: $deductionText)
+                                .keyboardType(.decimalPad)
+                                .focused($typing)
+                                .font(.title3)
+                                .accessibilityLabel("ניכוי הוצאות בשקלים")
+                                .accessibilityIdentifier("deduction")
+                        }
                         if !valid && amount != nil {
                             Text("הניכוי צריך להיות מספר שאינו גדול מהסכום").foregroundStyle(.orange)
                         }
@@ -85,6 +90,19 @@ struct EntrySheet: View {
                         .accessibilityIdentifier("note")
                     DatePicker("תאריך", selection: $entry.date, displayedComponents: .date)
                 }
+                Section {
+                    Button(action: save) {
+                        Text("שמירה")
+                            .font(.title3.bold()).foregroundStyle(Palette.night)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(Palette.mint.opacity(valid ? 1 : 0.45), in: Capsule())
+                    }
+                    .buttonStyle(.borderless)
+                    .disabled(!valid)
+                    .accessibilityIdentifier("saveBottom")
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
                 if !isNew {
                     Section {
                         Button("מחיקת הרישום", role: .destructive) { confirmDelete = true }
@@ -94,24 +112,17 @@ struct EntrySheet: View {
             .scrollContentBackground(.hidden)
             .background(Palette.night)
             .scrollDismissesKeyboard(.interactively)
-            .safeAreaInset(edge: .bottom) {
-                Button(action: save) {
-                    Text("שמירה")
-                        .font(.title3.bold()).foregroundStyle(Palette.night)
-                        .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(Palette.mint.opacity(valid ? 1 : 0.45), in: Capsule())
-                }
-                .disabled(!valid)
-                .accessibilityIdentifier("save")
-                .padding(.horizontal)
-                .padding(.vertical, 8)
-                .background(Palette.night)
-            }
             .navigationTitle(income ? "נכנס כסף" : "יצא לצדקה")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("סגור") { dismiss() }
+                }
+                // שמירה תמיד בהישג יד, גם כשהמקלדת פתוחה
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("שמירה", action: save)
+                        .disabled(!valid)
+                        .accessibilityIdentifier("save")
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()

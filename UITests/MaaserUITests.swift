@@ -65,10 +65,19 @@ final class MaaserUITests: XCTestCase {
     }
 
     private func type(_ id: String, _ text: String) {
+        // קודם סוגרים את המקלדת של השדה הקודם, כדי שלא תסתיר את הבא
+        let done = app.buttons["סיום"].firstMatch
+        if id != "amount" && done.exists && done.isHittable { done.tap() }
+        Thread.sleep(forTimeInterval: 1) // הגיליון עוד זז
         let field = app.textFields[id].firstMatch
         _ = reach(field, id)
         field.tap()
+        if !app.keyboards.firstMatch.waitForExistence(timeout: 5) { field.tap() }
+        Thread.sleep(forTimeInterval: 0.5)
         field.typeText(text)
+        if id != "note" {
+            XCTAssertEqual(field.value as? String, text, "the typed text is not in the field \(id)")
+        }
     }
 
     private func add(_ kind: String, _ amount: String, note: String = "", percent: String? = nil) {
@@ -115,7 +124,7 @@ final class MaaserUITests: XCTestCase {
         row("עבודה").tap()
         shot("4-edit")
         button("מעשר 10%").tap()
-        button("save").tap()
+        button("saveBottom").tap()
         balanceIs("₪0")
 
         // מחיקה
