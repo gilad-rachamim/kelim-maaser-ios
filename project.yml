@@ -59,3 +59,28 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hakelim.maaser.widget
         TARGETED_DEVICE_FAMILY: "1"
+  MaaserTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [UnitTests]
+    dependencies: [{target: Maaser}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  MaaserUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{target: Maaser}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Maaser
+schemes:
+  Maaser:
+    build:
+      targets: {Maaser: all, MaaserTests: [test], MaaserUITests: [test]}
+    test:
+      targets: [MaaserTests, MaaserUITests]
+    archive:
+      config: Release

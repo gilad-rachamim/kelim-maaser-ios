@@ -9,7 +9,7 @@ final class Store: ObservableObject {
 
     var summary: Summary { Summary(entries) }
 
-    static var defaultFile: URL {
+    nonisolated static var defaultFile: URL {
         URL.applicationSupportDirectory.appending(path: "ledger.json")
     }
 
