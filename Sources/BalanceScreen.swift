@@ -130,8 +130,12 @@ struct BalanceScreen: View {
                     .foregroundStyle(Palette.mint)
                     .lineLimit(1).minimumScaleFactor(0.4)
                     .accessibilityIdentifier("balance")
-                Text("סה״כ להפרשה \(Money.show(s.owed)) · ניתן \(Money.show(s.given))")
-                    .font(.footnote).foregroundStyle(Palette.lilac).multilineTextAlignment(.center)
+                VStack(spacing: 2) {
+                    Text("סה״כ להפרשה \(Money.show(s.owed))")
+                    Text("סה״כ ניתן \(Money.show(s.given))")
+                }
+                .font(.footnote).foregroundStyle(Palette.lilac).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(maxWidth: .infinity)
@@ -214,7 +218,7 @@ struct Celebration: View {
                     .accessibilityHidden(true)
                 }
                 VStack(spacing: 12) {
-                    Text("הגעתם לאפס!").font(.largeTitle.bold())
+                    Text("סגרתם את היתרה!").font(.largeTitle.bold())
                     Text("הכול הופרש. תזכו למצוות.").font(.title3)
                     Button("המשך", action: done)
                         .font(.title3.bold())
