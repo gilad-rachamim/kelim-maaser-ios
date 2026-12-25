@@ -3,7 +3,9 @@ import SwiftUI
 struct EntrySheet: View {
     @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss
-    @FocusState private var typing: Bool
+    // מצב מיקוד נפרד לכל שדה: Bool משותף העביר את המקלדת לשדה הלא נכון
+    private enum Field { case amount, deduction, note }
+    @FocusState private var focus: Field?
     @State private var entry: Entry
     @State private var amountText: String
     @State private var deductionText: String
@@ -45,7 +47,7 @@ struct EntrySheet: View {
                     TextField("0", text: $amountText)
                         .keyboardType(.decimalPad)
                         .font(.system(.largeTitle, design: .rounded).bold())
-                        .focused($typing)
+                        .focused($focus, equals: .amount)
                         .accessibilityLabel("סכום בשקלים")
                         .accessibilityIdentifier("amount")
                     if !amountText.isEmpty && amount == nil {
@@ -69,7 +71,7 @@ struct EntrySheet: View {
                             Text("ניכוי הוצאות (לא חובה)").font(.subheadline).foregroundStyle(Palette.lilac)
                             TextField("0", text: $deductionText)
                                 .keyboardType(.decimalPad)
-                                .focused($typing)
+                                .focused($focus, equals: .deduction)
                                 .font(.title3)
                                 .accessibilityLabel("ניכוי הוצאות בשקלים")
                                 .accessibilityIdentifier("deduction")
@@ -86,7 +88,7 @@ struct EntrySheet: View {
                 }
                 Section("פרטים") {
                     TextField(income ? "ממה? למשל משכורת" : "למי? למשל קופת צדקה", text: $entry.note)
-                        .focused($typing)
+                        .focused($focus, equals: .note)
                         .accessibilityIdentifier("note")
                     DatePicker("תאריך", selection: $entry.date, displayedComponents: .date)
                 }
@@ -126,7 +128,7 @@ struct EntrySheet: View {
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button("סיום") { typing = false }
+                    Button("סיום") { focus = nil }
                 }
             }
             .confirmationDialog("למחוק את הרישום?", isPresented: $confirmDelete, titleVisibility: .visible) {
@@ -137,7 +139,7 @@ struct EntrySheet: View {
                 Button("ביטול", role: .cancel) {}
             }
         }
-        .onAppear { if isNew { typing = true } }
+        .onAppear { if isNew { focus = .amount } }
     }
 
     private func save() {

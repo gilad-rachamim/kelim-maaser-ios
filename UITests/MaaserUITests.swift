@@ -83,6 +83,9 @@ final class MaaserUITests: XCTestCase {
     private func add(_ kind: String, _ amount: String, note: String = "", percent: String? = nil) {
         button(kind).tap()
         XCTAssertTrue(app.textFields["amount"].waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 1)
+        // הגיליון נפתח על שדה הסכום, בלי גלילה
+        XCTAssertTrue(app.textFields["amount"].isHittable, "sheet did not open on amount")
         type("amount", amount)
         if let percent { button(percent).tap() }
         if !note.isEmpty { type("note", note) }
